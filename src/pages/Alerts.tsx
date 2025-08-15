@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { User, VolatilityAlert } from '../types';
 import { Plus, Bell, Trash2, Clock, AlertTriangle } from 'lucide-react';
 import toast from 'react-hot-toast';
+import AdvancedAlerts from '../components/Alerts/AdvancedAlerts';
 
 interface AlertsProps {
   user: User;
@@ -153,7 +154,12 @@ const Alerts: React.FC<AlertsProps> = ({ user }) => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
+      {/* Advanced Alerts System */}
+      <AdvancedAlerts />
+
+      {/* Original Simple Alerts - Now Secondary */}
+      <div className="bg-dark-800 rounded-lg p-6">
+        <h2 className="text-lg font-semibold text-white mb-4">Simple Alerts (Legacy)</h2>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold text-white">Trading Alerts</h1>
@@ -401,6 +407,7 @@ const Alerts: React.FC<AlertsProps> = ({ user }) => {
             </div>
             <p className="text-sm text-gray-400">Alert for high market volatility</p>
           </button>
+        </div>
         </div>
       </div>
     </div>

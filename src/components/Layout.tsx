@@ -9,7 +9,9 @@ import {
   Menu, 
   X, 
   User,
-  Crown
+  Crown,
+  Activity,
+  Calendar
 } from 'lucide-react';
 import { User as UserType } from '../types';
 
@@ -28,6 +30,14 @@ const Layout: React.FC<LayoutProps> = ({ children, user }) => {
     { name: 'Calculators', href: '/calculators', icon: Calculator },
     { name: 'Time Tracker', href: '/time-tracker', icon: Clock },
     { name: 'Alerts', href: '/alerts', icon: Bell },
+    { name: 'Analysis', href: '/analysis', icon: BarChart3 },
+    { name: 'Signals', href: '/signals', icon: Bell },
+    { name: 'News', href: '/news', icon: Clock },
+    { name: 'Correlations', href: '/correlations', icon: Activity },
+    { name: 'PnL Calendar', href: '/pnl-calendar', icon: Calendar },
+    { name: 'Technicals', href: '/technicals', icon: Activity },
+    { name: 'Live Feed', href: '/live', icon: Activity },
+    { name: 'Strategies', href: '/strategies', icon: BookOpen },
   ];
 
   return (

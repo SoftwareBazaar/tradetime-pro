@@ -9,6 +9,7 @@ import {
   formatCurrency,
   formatNumber
 } from '../utils/calculators';
+import { applyOrderToBroker } from '../services/brokers';
 
 const Calculators: React.FC = () => {
   const [activeTab, setActiveTab] = useState('lot-size');
@@ -60,6 +61,13 @@ const Calculators: React.FC = () => {
     } catch (error) {
       return null;
     }
+  };
+
+  const riskBadgeClass = () => {
+    const rp = parseFloat(lotSizeData.riskPercentage || '0');
+    if (rp <= 2) return 'bg-green-500/20 text-green-400';
+    if (rp <= 3) return 'bg-yellow-500/20 text-yellow-400';
+    return 'bg-red-500/20 text-red-400';
   };
 
   const calculateLeverageResult = () => {
@@ -199,6 +207,11 @@ const Calculators: React.FC = () => {
                     className="w-full px-3 py-2 bg-dark-700 border border-dark-600 rounded-md text-white"
                     placeholder="2"
                   />
+                    {lotSizeData.riskPercentage && (
+                      <span className={`inline-block mt-2 text-xs px-2 py-1 rounded ${riskBadgeClass()}`}>
+                        Risk Level: {parseFloat(lotSizeData.riskPercentage) <= 2 ? 'Low' : parseFloat(lotSizeData.riskPercentage) <= 3 ? 'Medium' : 'High'}
+                      </span>
+                    )}
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-300 mb-1">Stop Loss (Pips)</label>
@@ -244,6 +257,22 @@ const Calculators: React.FC = () => {
                       <div className="text-lg text-white">
                         {formatCurrency(parseFloat(lotSizeData.pipValue))}
                       </div>
+                    </div>
+                    <div className="pt-2">
+                      <button
+                        onClick={async () => {
+                          const units = calculateLotSizeResult() || 0;
+                          const res = await applyOrderToBroker({
+                            symbol: 'EURUSD',
+                            positionSize: units,
+                            side: 'buy',
+                          });
+                          alert(res.message);
+                        }}
+                        className="px-4 py-2 bg-primary-600 hover:bg-primary-700 rounded-lg text-white transition-colors text-sm"
+                      >
+                        Click to Apply (Broker)
+                      </button>
                     </div>
                   </div>
                 ) : (

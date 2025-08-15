@@ -1,0 +1,19 @@
+{
+  "signals": [
+    {
+      "id": "signal_001",
+      "pair": "EURUSD",
+      "strategy": "London Breakout",
+      "direction": "BUY",
+      "entry": 1.0850,
+      "stopLoss": 1.0820,
+      "takeProfit": 1.0910,
+      "confidence": 85,
+      "timeframe": "5M",
+      "validity": "4 hours",
+      "timestamp": "2025-08-07T08:30:00Z"
+    }
+  ]
+}
+
+

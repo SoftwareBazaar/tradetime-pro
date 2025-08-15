@@ -2,24 +2,32 @@
   "name": "tradetime-pro",
   "version": "0.1.0",
   "private": true,
+  "proxy": "http://localhost:4000",
   "dependencies": {
     "@supabase/supabase-js": "^2.38.4",
+    "@tanstack/react-query": "^5.51.1",
     "@types/node": "^16.18.68",
     "@types/react": "^18.2.42",
     "@types/react-dom": "^18.2.17",
+    "axios": "^1.7.7",
+    "date-fns": "^2.30.0",
+    "lightweight-charts": "^4.2.2",
+    "lucide-react": "^0.294.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "react-hot-toast": "^2.4.1",
     "react-router-dom": "^6.20.1",
     "react-scripts": "5.0.1",
+    "recharts": "^2.8.0",
+    "socket.io-client": "^4.8.1",
     "typescript": "^4.9.5",
     "web-vitals": "^2.1.4",
-    "lucide-react": "^0.294.0",
-    "date-fns": "^2.30.0",
-    "recharts": "^2.8.0",
-    "react-hot-toast": "^2.4.1"
+    "zustand": "^4.5.4"
   },
   "scripts": {
-    "start": "react-scripts start",
+    "start": "set PORT=3001 && react-scripts start",
+    "server": "node api/index.js",
+    "dev": "concurrently \"set PORT=3001 && react-scripts start\" \"node api/index.js\"",
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
@@ -43,8 +51,15 @@
     ]
   },
   "devDependencies": {
-    "tailwindcss": "^3.3.6",
     "autoprefixer": "^10.4.16",
-    "postcss": "^8.4.32"
+    "concurrently": "^8.2.2",
+    "cors": "^2.8.5",
+    "csv-parser": "^3.0.0",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1",
+    "postcss": "^8.4.32",
+    "socket.io": "^4.7.5",
+    "tailwindcss": "^3.3.6",
+    "technicalindicators": "^3.1.0"
   }
-} 
+}

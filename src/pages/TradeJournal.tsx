@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { User, TradeEntry } from '../types';
 import { Plus, Trash2, Filter, Download } from 'lucide-react';
 import toast from 'react-hot-toast';
+import MT5Dashboard from '../components/TradeJournal/MT5Dashboard';
 
 interface TradeJournalProps {
   user: User;
@@ -174,6 +175,16 @@ const TradeJournal: React.FC<TradeJournalProps> = ({ user }) => {
 
   return (
     <div className="space-y-6">
+      {/* MT5 Integration Dashboard */}
+      <MT5Dashboard 
+        user={user}
+        onConnectionChange={(connected) => {
+          if (connected) {
+            toast.success('Connected to MT5 successfully!');
+          }
+        }} 
+      />
+
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
         <div>

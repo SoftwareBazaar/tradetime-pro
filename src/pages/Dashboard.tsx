@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { User } from '../types';
 import { MARKET_SESSIONS, isSessionActive, getVolatilityPeriods, formatTime } from '../utils/marketData';
 import { TrendingUp, Clock, AlertTriangle, DollarSign, Activity } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import EnhancedLiveFeed from '../components/LiveFeed/EnhancedLiveFeed';
 
 interface DashboardProps {
   user: User;
@@ -141,9 +143,10 @@ const Dashboard: React.FC<DashboardProps> = ({ user }) => {
             });
 
             return (
-              <div 
+              <Link
+                to={`/analysis?session=${encodeURIComponent(session.name)}&date=${new Date().toISOString().split('T')[0]}`}
                 key={session.name}
-                className={`p-4 rounded-lg border ${
+                className={`block p-4 rounded-lg border transition-colors hover:border-primary-600 hover:bg-dark-700 ${
                   status.isActive 
                     ? 'border-green-500/30 bg-green-500/10' 
                     : 'border-dark-600 bg-dark-700'
@@ -160,7 +163,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user }) => {
                   <div>Hours: {session.open_time} - {session.close_time}</div>
                   <div className="capitalize">{session.asset_type}</div>
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>
@@ -201,6 +204,9 @@ const Dashboard: React.FC<DashboardProps> = ({ user }) => {
           })}
         </div>
       </div>
+
+      {/* Enhanced Live Feed */}
+      <EnhancedLiveFeed />
 
       {/* Quick Actions */}
       <div className="bg-dark-800 rounded-lg p-6">
